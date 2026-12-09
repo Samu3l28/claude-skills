@@ -10,6 +10,7 @@ Minhas skills pessoais para o Claude Code: atalhos que fazem uma tarefa inteira 
 | [subir-itch](subir-itch/SKILL.md) | "sobe no itch" | Publica o jogo/projeto atual no itch.io com o butler |
 | [postar-linkedin](postar-linkedin/SKILL.md) | "posta no linkedin" | Escreve e publica um post no LinkedIn divulgando o projeto |
 | [android-emulator-setup](android-emulator-setup/SKILL.md) | "configura o celular virtual" | Instala e configura um emulador Android (Pixel 7, Android 35, Play Store) no Windows |
+| [resumo-jira](resumo-jira/SKILL.md) | "como estão meus tickets" | Resume os tickets do usuário no Jira: o que precisa de ação, o que espera N2/cliente, plantões e o que foi fechado |
 
 ## Instalação
 
