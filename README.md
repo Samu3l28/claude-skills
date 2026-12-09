@@ -13,10 +13,13 @@ Minhas skills pessoais para o Claude Code: atalhos que fazem uma tarefa inteira 
 
 ## Instalação
 
-Clone dentro da pasta de skills do Claude Code:
+No meu PC, o repositório fica em `E:\claude-skills`, e a pasta de skills do Claude Code é uma junção apontando para lá:
 
 ```powershell
-git clone https://github.com/Samu3l28/claude-skills "$env:USERPROFILE\.claude\skills"
+git clone https://github.com/Samu3l28/claude-skills E:\claude-skills
+cmd /c mklink /J "$env:USERPROFILE\.claude\skills" E:\claude-skills
 ```
+
+Também dá para clonar direto em `"$env:USERPROFILE\.claude\skills"`.
 
 Cada pasta tem um `SKILL.md` com o nome, a descrição (que diz ao Claude quando usar) e os passos.
