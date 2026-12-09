@@ -7,7 +7,21 @@ description: Sobe o projeto atual para o GitHub do usuário (conta Samu3l28). Us
 
 O usuário quer o projeto atual no GitHub dele, sem precisar explicar nada. Faça tudo de ponta a ponta.
 
-## Passos
+## Se for uma skill do Claude → repositório único `claude-skills`
+
+Todas as skills do usuário moram num lugar só. **Nunca crie um repositório novo para uma skill.**
+- **No PC:** `E:\claude-skills`, que é o repositório git. `C:\Users\rando\.claude\skills` é só uma junção (atalho) que aponta para lá.
+- **No GitHub:** https://github.com/Samu3l28/claude-skills
+
+Quando o usuário criar ou alterar uma skill e pedir para subir (ou disser "sobe a skill"):
+
+1. **Lugar certo:** confira se a pasta da skill está em `E:\claude-skills\<nome-da-skill>\SKILL.md`. Se estiver em outro lugar, mova para lá.
+2. **README:** atualize a tabela do `E:\claude-skills\README.md`, com uma linha por skill (link, como chamar, o que faz). Adicione as novas e ajuste as alteradas.
+3. **Segredos:** revise os arquivos da skill. Nada de senha, token ou chave. A pasta `synced/` é do app e já está no `.gitignore`, então nunca suba.
+4. **Commit e envio:** `git -C E:\claude-skills add -A`, depois um commit em português do tipo "Adiciona skill X" ou "Atualiza skill X: ...", e por fim `git -C E:\claude-skills push`.
+5. **Resposta:** devolva o link da skill no GitHub: `https://github.com/Samu3l28/claude-skills/tree/main/<nome-da-skill>`.
+
+## Passos (projetos normais)
 
 1. **Pasta do projeto**: use a pasta de trabalho atual. Se for uma pasta temporária/sem projeto, pergunte qual pasta subir.
 2. **Repositório git**:
