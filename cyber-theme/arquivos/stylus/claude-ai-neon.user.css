@@ -1,0 +1,240 @@
+/* ==UserStyle==
+@name           Claude Neon Cyberpunk
+@namespace      local
+@version        0.1.0
+@description    Tema cyberpunk/neon roxo e ciano para o claude.ai (modo escuro)
+@license        MIT
+==/UserStyle== */
+
+@-moz-document domain("claude.ai") {
+
+/* Paleta: mesma do tema do Claude Code. Vale no modo escuro do claude.ai. */
+html[data-mode="dark"],
+html[data-mode="dark"] :is(.cds-root, .cds-dark-scope, [data-mode="dark"], .dframe-root, .dframe-sidebar, .dframe-card) {
+  --cds-gray-0: #fcfaff !important;
+  --cds-hsl-gray-0: 264.00 100.00% 99.02% !important;
+  --cds-gray-10: #f9f7ff !important;
+  --cds-hsl-gray-10: 255.00 100.00% 98.43% !important;
+  --cds-gray-20: #f7f4ff !important;
+  --cds-hsl-gray-20: 256.36 100.00% 97.84% !important;
+  --cds-gray-30: #f4f1ff !important;
+  --cds-hsl-gray-30: 252.86 100.00% 97.25% !important;
+  --cds-gray-40: #f2eeff !important;
+  --cds-hsl-gray-40: 254.12 100.00% 96.67% !important;
+  --cds-gray-50: #efeaff !important;
+  --cds-hsl-gray-50: 254.29 100.00% 95.88% !important;
+  --cds-gray-60: #ece7fe !important;
+  --cds-hsl-gray-60: 253.04 92.00% 95.10% !important;
+  --cds-gray-70: #eae4fd !important;
+  --cds-hsl-gray-70: 254.40 86.21% 94.31% !important;
+  --cds-gray-80: #e7e1fc !important;
+  --cds-hsl-gray-80: 253.33 81.82% 93.53% !important;
+  --cds-gray-90: #e5dffb !important;
+  --cds-hsl-gray-90: 252.86 77.78% 92.94% !important;
+  --cds-gray-100: #e2dcfa !important;
+  --cds-hsl-gray-100: 252.00 75.00% 92.16% !important;
+  --cds-gray-150: #d6cdf5 !important;
+  --cds-hsl-gray-150: 253.50 66.67% 88.24% !important;
+  --cds-gray-200: #c9bff0 !important;
+  --cds-hsl-gray-200: 252.24 62.03% 84.51% !important;
+  --cds-gray-250: #beb4e7 !important;
+  --cds-hsl-gray-250: 251.76 51.52% 80.59% !important;
+  --cds-gray-300: #b3a8de !important;
+  --cds-hsl-gray-300: 252.22 45.00% 76.47% !important;
+  --cds-gray-350: #a79dd5 !important;
+  --cds-hsl-gray-350: 250.71 40.00% 72.55% !important;
+  --cds-gray-400: #9d92cc !important;
+  --cds-hsl-gray-400: 251.38 36.25% 68.63% !important;
+  --cds-gray-450: #8b81b8 !important;
+  --cds-hsl-gray-450: 250.91 27.92% 61.37% !important;
+  --cds-gray-500: #7a70a4 !important;
+  --cds-hsl-gray-500: 251.54 22.22% 54.12% !important;
+  --cds-gray-550: #696091 !important;
+  --cds-hsl-gray-550: 251.02 20.33% 47.25% !important;
+  --cds-gray-600: #59507f !important;
+  --cds-hsl-gray-600: 251.49 22.71% 40.59% !important;
+  --cds-gray-650: #49416c !important;
+  --cds-hsl-gray-650: 251.16 24.86% 33.92% !important;
+  --cds-gray-700: #3a325b !important;
+  --cds-hsl-gray-700: 251.71 29.08% 27.65% !important;
+  --cds-gray-750: #2b2349 !important;
+  --cds-hsl-gray-750: 252.63 35.19% 21.18% !important;
+  --cds-gray-800: #1d1538 !important;
+  --cds-hsl-gray-800: 253.71 45.45% 15.10% !important;
+  --cds-gray-810: #1b1435 !important;
+  --cds-hsl-gray-810: 252.73 45.21% 14.31% !important;
+  --cds-gray-820: #191231 !important;
+  --cds-hsl-gray-820: 253.55 46.27% 13.14% !important;
+  --cds-gray-830: #17112e !important;
+  --cds-hsl-gray-830: 252.41 46.03% 12.35% !important;
+  --cds-gray-840: #150f29 !important;
+  --cds-hsl-gray-840: 253.85 46.43% 10.98% !important;
+  --cds-gray-850: #110c22 !important;
+  --cds-hsl-gray-850: 253.64 47.83% 9.02% !important;
+  --cds-gray-860: #100b20 !important;
+  --cds-hsl-gray-860: 254.29 48.84% 8.43% !important;
+  --cds-gray-870: #0e0a1d !important;
+  --cds-hsl-gray-870: 252.63 48.72% 7.65% !important;
+  --cds-gray-880: #0d091b !important;
+  --cds-hsl-gray-880: 253.33 50.00% 7.06% !important;
+  --cds-gray-890: #0b0818 !important;
+  --cds-hsl-gray-890: 251.25 50.00% 6.27% !important;
+  --cds-gray-900: #0a0716 !important;
+  --cds-hsl-gray-900: 252.00 51.72% 5.69% !important;
+  --cds-role-accent-50: #d0f9fc !important;
+  --cds-role-accent-100: #94f1ff !important;
+  --cds-role-accent-250: #00c9de !important;
+  --cds-role-accent-300: #00b8cc !important;
+  --cds-role-accent-400: #0098aa !important;
+  --cds-role-accent-450: #00889a !important;
+  --cds-role-accent-600: #005b68 !important;
+  --cds-role-accent-700: #003f49 !important;
+  --cds-role-accent-800: #00262b !important;
+  --cds-role-accent-850: #001a1e !important;
+  --cds-role-accent-fill: #00889a !important;
+  --cds-role-accent-fill-hover: #0098aa !important;
+  --cds-role-accent-on: #000000 !important;
+  --cds-role-danger-100: #ffd2dd !important;
+  --cds-role-danger-250: #ff86a8 !important;
+  --cds-role-danger-300: #ff6794 !important;
+  --cds-role-danger-400: #f60068 !important;
+  --cds-role-danger-450: #dd005c !important;
+  --cds-role-danger-600: #98003d !important;
+  --cds-role-danger-700: #6c0029 !important;
+  --cds-role-danger-800: #430017 !important;
+  --cds-role-danger-fill: #dd005c !important;
+  --cds-role-danger-fill-hover: #f60068 !important;
+  --cds-role-danger-on: #fcfaff !important;
+  --cds-role-success-100: #75ffb7 !important;
+  --cds-role-success-250: #00d385 !important;
+  --cds-role-success-400: #00a063 !important;
+  --cds-role-success-450: #009059 !important;
+  --cds-role-success-600: #00613a !important;
+  --cds-role-success-700: #004427 !important;
+  --cds-role-success-800: #002815 !important;
+  --cds-role-success-fill: #009059 !important;
+  --cds-role-success-fill-hover: #00a063 !important;
+  --cds-role-success-on: #0a0716 !important;
+  --cds-role-warning-100: #ffdb94 !important;
+  --cds-role-warning-200: #fbb100 !important;
+  --cds-role-warning-250: #eda100 !important;
+  --cds-role-warning-300: #db9300 !important;
+  --cds-role-warning-600: #734500 !important;
+  --cds-role-warning-700: #512e00 !important;
+  --cds-role-warning-800: #311a00 !important;
+  --cds-role-warning-fill: #fbb100 !important;
+  --cds-role-warning-fill-hover: #eda100 !important;
+  --cds-role-warning-on: #0a0716 !important;
+  --cds-role-pro-100: #edd5ff !important;
+  --cds-role-pro-250: #cf94ff !important;
+  --cds-role-pro-300: #c37efc !important;
+  --cds-role-pro-400: #ad49fb !important;
+  --cds-role-pro-450: #a01dfd !important;
+  --cds-role-pro-600: #6d00b3 !important;
+  --cds-role-pro-700: #4c0081 !important;
+  --cds-role-pro-800: #2e0051 !important;
+  --cds-role-pro-fill: #a01dfd !important;
+  --cds-role-pro-fill-hover: #ad49fb !important;
+  --cds-role-pro-on: #fcfaff !important;
+  --cds-role-tooltip-bg: #0a0716 !important;
+  --cds-role-tooltip-fg: #fcfaff !important;
+  --cds-fill-git-added: #32d74b !important;
+  --cds-fill-git-modified: #ffd014 !important;
+  --cds-text-git-added: #32d74b !important;
+  --cds-text-git-removed: #ff2c56 !important;
+  --cds-text-git-modified: #ffd014 !important;
+  --cds-text-git-merged: #b796ff !important;
+  --cds-text-git-closed: #ff6159 !important;
+  --cds-text-git-conflicting: #fa832e !important;
+  --cds-text-git-draft: #a6a6a6 !important;
+  /* superficies, textos e preenchimentos que o modo escuro fixa em cinza */
+  --cds-surface-1: #0f0a20 !important;
+  --cds-surface-2: #17112e !important;
+  --cds-surface-3: #17112e !important;
+  --cds-surface-sidebar: #120d26 !important;
+  --cds-surface-popover: #1e1640 !important;
+  --cds-on-primary: #110c22 !important;
+  --cds-fill-primary-hover: #d6cdf5 !important;
+  --cds-text-primary: #efeaff !important;
+  --cds-text-secondary: #c9bff0 !important;
+  --cds-text-stays-secondary: #c9bff0 !important;
+  --cds-text-muted: #9d92cc !important;
+  --cds-text-button-disabled: #9d92cc99 !important;
+  --cds-text-button-icon-disabled: #9d92cc99 !important;
+  --cds-text-danger: #ff86a8 !important;
+  --cds-text-success: #3dffa8 !important;
+  --cds-border: #b04dff2e !important;
+  --cds-bg-neutral-hover: #b04dff1f !important;
+  --cds-fill-ghost-hover: #b04dff1f !important;
+  --cds-fill-ghost-hover--mix: #b04dff 12% !important;
+  --cds-fill-ghost-selected: #b04dff38 !important;
+  --cds-fill-ghost-selected--mix: #b04dff 22% !important;
+  --cds-fill-secondary: #b04dff2e !important;
+  --cds-fill-secondary-hover: #b04dff42 !important;
+  --df-z0: 252 52% 5% !important;
+  --df-z1: 253 48% 9% !important;
+  --df-z2: 252 46% 12% !important;
+  --df-z4: 252 30% 20% !important;
+  --cds-hsl-clay: 280 100% 65% !important;
+  --cds-hsl-clay-emphasized: 280 100% 72% !important;
+  --_brand-clay: 280 100% 65% !important;
+}
+
+/* Fundo: céu violeta com halos neon e grade fina */
+html[data-mode="dark"] body {
+  background:
+    radial-gradient(ellipse 60% 45% at 8% 0%, #b04dff33, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, #22e6ff26, transparent 70%),
+    linear-gradient(#b04dff0d 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, #b04dff0d 1px, transparent 1px) 0 0 / 40px 40px,
+    #0a0716 !important;
+}
+html[data-mode="dark"] :is(.dframe-root, main, [data-testid="primary-pane"], [data-testid="pane-scroller"]) {
+  background-color: transparent !important;
+}
+html[data-mode="dark"] .dframe-sidebar {
+  background: #0d0a1ce6 !important;
+  border-right: 1px solid #b04dff40 !important;
+  box-shadow: 1px 0 18px #b04dff22 !important;
+}
+
+/* Caixa de mensagem com borda em degradê e brilho */
+html[data-mode="dark"] fieldset:has([data-testid="chat-input"]) > div,
+html[data-mode="dark"] #static-composer fieldset > div {
+  border: 1px solid #22e6ff66 !important;
+  box-shadow: 0 0 0 1px #b04dff33, 0 0 22px #b04dff40, 0 0 40px #22e6ff1f !important;
+}
+html[data-mode="dark"] [data-testid="chat-input-send"] {
+  background: linear-gradient(135deg, #b04dff, #22e6ff) !important;
+  color: #fff !important;
+  box-shadow: 0 0 14px #b04dff99 !important;
+}
+
+/* Mensagens */
+html[data-mode="dark"] [data-testid="user-message"] {
+  color: #efeaff !important;
+}
+html[data-mode="dark"] div:has(> [data-testid="user-message"]) {
+  background: #1a0f33 !important;
+  border: 1px solid #b04dff !important;
+  box-shadow: 0 0 16px #b04dff55 !important;
+}
+html[data-mode="dark"] .font-claude-response :is(h1, h2, h3, h4) {
+  color: #22e6ff !important;
+  text-shadow: 0 0 10px #22e6ff66;
+}
+html[data-mode="dark"] .font-claude-response a { color: #22e6ff !important; }
+html[data-mode="dark"] .font-claude-response :not(pre) > code {
+  color: #7ff3ff !important;
+  background: #22e6ff14 !important;
+  border: 1px solid #22e6ff33 !important;
+}
+html[data-mode="dark"] .font-claude-response pre {
+  border: 1px solid #22e6ff40 !important;
+  box-shadow: 0 0 14px #22e6ff1f !important;
+}
+
+/* Detalhes */
+html[data-mode="dark"] ::selection { background: #b04dff80; color: #fff; }
+html[data-mode="dark"] * { scrollbar-color: #3a2d6b transparent; }
+}

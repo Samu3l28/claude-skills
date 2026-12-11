@@ -1,0 +1,16 @@
+{
+  "name": "neon-cyberpunk",
+  "displayName": "Neon Cyberpunk",
+  "description": "Tema escuro futurista roxo e ciano, no estilo do tema neon do Claude.",
+  "version": "1.0.0",
+  "publisher": "samuel-local",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Themes"],
+  "repository": { "type": "git", "url": "https://example.invalid/neon-cyberpunk" },
+  "contributes": {
+    "themes": [
+      { "label": "Neon Cyberpunk", "uiTheme": "vs-dark", "path": "./themes/neon-cyberpunk-color-theme.json" }
+    ]
+  }
+}

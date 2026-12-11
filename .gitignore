@@ -8,3 +8,8 @@ synced/
 *.p12
 Thumbs.db
 desktop.ini
+
+# Arquivos gerados pela skill cyber-theme
+cyber-theme/**/*.vsix
+cyber-theme/arquivos/visualstudio/pacote/
+__pycache__/

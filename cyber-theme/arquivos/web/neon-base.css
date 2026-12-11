@@ -1,0 +1,25 @@
+/* Neon Cyberpunk: base para qualquer página. Cole no topo do CSS e troque as cores da página pelas variáveis. */
+:root{
+  color-scheme:dark;
+  --n-bg0:#0a0716; --n-bg1:#0d0a1c; --n-bg2:#110c22; --n-bg3:#17112e; --n-bg4:#1d1538; --n-line:#2e2650;
+  --n-txt:#efeaff; --n-txt2:#c9bff0; --n-mut:#9d92cc; --n-dim:#6a5f9e;
+  --n-cy:#22e6ff; --n-cy2:#7ff3ff; --n-pu:#b04dff; --n-pu2:#cf94ff; --n-pk:#ff4fd8;
+  --n-ok:#3dffa8; --n-warn:#ffc23d; --n-err:#ff3d7f;
+}
+html{background:var(--n-bg0)}
+body{color:var(--n-txt);
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 0%,rgba(176,77,255,.22),transparent 70%),
+    radial-gradient(ellipse 50% 35% at 95% 100%,rgba(34,230,255,.14),transparent 70%),
+    linear-gradient(rgba(176,77,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(176,77,255,.06) 1px,transparent 1px),var(--n-bg0);
+  background-size:auto,auto,40px 40px,40px 40px,auto;background-attachment:fixed}
+::selection{background:rgba(176,77,255,.55);color:#fff}
+a{color:var(--n-cy)} a:hover{color:var(--n-pk)}
+.neon-titulo{background:linear-gradient(90deg,var(--n-cy),var(--n-pu) 55%,var(--n-pk));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(176,77,255,.45))}
+.neon-card{background:rgba(17,12,34,.82);border:1px solid rgba(176,77,255,.35);border-radius:12px;box-shadow:0 0 18px rgba(176,77,255,.12)}
+.neon-card:hover{border-color:rgba(34,230,255,.55);box-shadow:0 0 22px rgba(34,230,255,.18)}
+button,.neon-botao{background:linear-gradient(90deg,#9a3cf0,#b04dff);color:#fff;border:0;box-shadow:0 0 12px rgba(176,77,255,.55)}
+input,textarea,select{background:var(--n-bg0);color:var(--n-txt);border:1px solid var(--n-line);caret-color:var(--n-cy)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--n-cy);box-shadow:0 0 0 1px var(--n-cy),0 0 10px rgba(34,230,255,.3)}
+*{scrollbar-color:rgba(176,77,255,.4) transparent}

@@ -1,0 +1,94 @@
+/* ==UserStyle==
+@name         Talkaio Neon Cyberpunk
+@namespace    neon-cyberpunk
+@version      1.0.0
+@description  Tema escuro roxo e ciano para o Talkaio, igual ao tema do Claude.
+@author       samuel-local
+==/UserStyle== */
+@-moz-document domain("app.talkaio.com") {
+  :root {
+    color-scheme: dark;
+    --n-bg0: #0a0716; --n-bg1: #0d0a1c; --n-bg2: #110c22; --n-bg3: #17112e; --n-bg4: #1d1538;
+    --n-line: #2e2650; --n-txt: #efeaff; --n-txt2: #c9bff0; --n-mut: #9d92cc; --n-dim: #6a5f9e;
+    --n-cy: #22e6ff; --n-pu: #b04dff; --n-pk: #ff4fd8;
+  }
+  /* cor principal: azul -> roxo neon */
+  body[class*="theme-"], body[class*="theme-"] * {
+    --color-primary-50: 26,15,51;   --color-primary-100: 38,20,74;  --color-primary-200: 74,38,128;
+    --color-primary-300: 120,60,190;--color-primary-400: 150,70,235; --color-primary-500: 176,77,255;
+    --color-primary-600: 160,60,245;--color-primary-700: 130,45,215; --color-primary-800: 100,35,170;
+    --color-primary-850: 85,30,150; --color-primary-900: 70,25,125; --color-primary-950: 40,15,80;
+  }
+  html, body, #app, #__nuxt, #root { background: var(--n-bg0) !important; color: var(--n-txt) !important; }
+
+  /* fundo da área da conversa: céu violeta com grade neon */
+  [class*="bg-[url(/background.svg)]"] {
+    background-color: var(--n-bg1) !important;
+    background-image:
+      radial-gradient(ellipse 60% 45% at 15% 10%, rgba(176,77,255,.22), transparent 70%),
+      radial-gradient(ellipse 55% 40% at 90% 95%, rgba(34,230,255,.16), transparent 70%),
+      linear-gradient(rgba(176,77,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(176,77,255,.07) 1px, transparent 1px) !important;
+    background-size: auto, auto, 40px 40px, 40px 40px !important;
+  }
+
+  /* superfícies */
+  .bg-white { background-color: var(--n-bg2) !important; }
+  .bg-white\/50 { background-color: rgba(17,12,34,.6) !important; }
+  .bg-gray-50 { background-color: var(--n-bg3) !important; }
+  .bg-gray-100 { background-color: var(--n-bg4) !important; }
+  .bg-gray-200 { background-color: #251b48 !important; }
+  .bg-gray-300 { background-color: #2e2258 !important; }
+  .hover\:bg-gray-50:hover, .hover\:bg-gray-100:hover, .group:hover .group-hover\:bg-gray-100,
+  .hover\:bg-black\/5:hover { background-color: rgba(176,77,255,.16) !important; }
+
+  /* textos */
+  .text-gray-900, .text-black, .text-gray-800 { color: var(--n-txt) !important; }
+  .text-gray-700, .group:hover .group-hover\:text-gray-700 { color: var(--n-txt2) !important; }
+  .text-gray-600, .text-gray-500 { color: var(--n-mut) !important; }
+  .text-gray-400, .text-gray-300 { color: var(--n-dim) !important; }
+  .text-primary-600, .text-primary-700, .text-primary-500 { color: var(--n-cy) !important; }
+  .fill-gray-400\/90 { fill: var(--n-dim) !important; }
+
+  /* bordas */
+  .border-gray-100, .border-gray-200, .border-gray-300, .border-b-gray-200, .border-t-gray-100,
+  .border-gray-500\/10, .divide-gray-100 > * , .divide-gray-200 > * { border-color: rgba(176,77,255,.22) !important; }
+  .border-white { border-color: var(--n-bg2) !important; }
+  .ring-gray-300, .ring-gray-500\/10 { --tw-ring-color: rgba(176,77,255,.3) !important; }
+
+  /* barra lateral de ícones (a azul) */
+  .bg-primary-600 { background-color: rgb(160,60,245) !important; }
+  nav.bg-primary-600, div.bg-primary-600:not(button):not(a) , aside.bg-primary-600 {
+    background: linear-gradient(180deg, #160c30 0%, #0d0820 100%) !important;
+    border-right: 1px solid rgba(34,230,255,.35) !important;
+    box-shadow: 0 0 18px rgba(176,77,255,.35) !important;
+  }
+  .bg-primary-700 { background-color: rgba(176,77,255,.35) !important; box-shadow: inset 2px 0 0 var(--n-cy), 0 0 10px rgba(34,230,255,.35) !important; }
+  .text-primary-200 { color: #a99bd9 !important; }
+
+  /* botões principais */
+  button.bg-primary-600, a.bg-primary-600 {
+    background: linear-gradient(90deg, #9a3cf0, #b04dff) !important;
+    box-shadow: 0 0 12px rgba(176,77,255,.55) !important; color: #fff !important;
+  }
+  button.bg-primary-600:hover, .hover\:bg-primary-500:hover, .hover\:bg-primary-700:hover { filter: brightness(1.15); }
+
+  /* campos */
+  input, textarea, select, [contenteditable="true"] {
+    background-color: var(--n-bg0) !important; color: var(--n-txt) !important;
+    border-color: var(--n-line) !important; caret-color: var(--n-cy);
+  }
+  input::placeholder, textarea::placeholder { color: var(--n-dim) !important; }
+  input:focus, textarea:focus, select:focus { border-color: var(--n-cy) !important; box-shadow: 0 0 0 1px var(--n-cy), 0 0 10px rgba(34,230,255,.3) !important; }
+
+  /* menus, cartões e janelas */
+  .shadow-lg, .shadow-xl, [role="menu"], [role="dialog"], [role="listbox"] {
+    box-shadow: 0 0 0 1px rgba(176,77,255,.35), 0 10px 30px rgba(0,0,0,.6) !important;
+  }
+  [role="menu"], [role="listbox"], [role="dialog"] > div { background-color: var(--n-bg2); color: var(--n-txt); }
+  .bg-black\/30 { background-color: rgba(5,3,12,.7) !important; }
+
+  /* rolagem */
+  * { scrollbar-color: rgba(176,77,255,.4) transparent; }
+  ::selection { background: rgba(176,77,255,.55); color: #fff; }
+}
