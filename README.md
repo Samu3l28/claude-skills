@@ -12,6 +12,7 @@ Minhas skills pessoais para o Claude Code: atalhos que fazem uma tarefa inteira 
 | [postar-linkedin](postar-linkedin/SKILL.md) | "posta no linkedin" | Escreve e publica um post no LinkedIn divulgando o projeto |
 | [android-emulator-setup](android-emulator-setup/SKILL.md) | "configura o celular virtual" | Instala e configura um emulador Android (Pixel 7, Android 35, Play Store) no Windows |
 | [resumo-jira](resumo-jira/SKILL.md) | "como estão meus tickets" | Resume os tickets do usuário no Jira: o que precisa de ação, o que espera N2/cliente, plantões e o que foi fechado |
+| [analisar-ticket](analisar-ticket/SKILL.md) | "analisa o ticket ADP-XXXX" | Analisa um ticket de qualquer tipo (Jira, casos parecidos, web e RZ do cliente só para leitura) e monta a pasta do cliente com a análise, a mensagem e o roteiro do atendimento |
 | [cyber-theme](cyber-theme/SKILL.md) | `cyber,theme` | Aplica o tema Neon Cyberpunk (roxo e ciano no escuro) em páginas, sites (Stylus), Claude Code, claude.ai, Chrome, VS Code, Visual Studio e OnlyOffice |
 
 ## Instalação
