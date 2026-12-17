@@ -1,6 +1,6 @@
 ---
 name: analisar-ticket
-description: Faz a análise completa de um ticket de suporte (Jira, RZ Business/Adaptive) para o analista atender em ~10 minutos. Lê o ticket, os relacionados e os casos parecidos (Jira e Discord), pesquisa legislação ou documentação na web quando precisa, consulta o RZ do cliente instalado na AppData só para leitura, cruza planilhas e monta uma pasta do cliente na Área de Trabalho com a análise, a mensagem pronta e o roteiro da conversa. Serve para qualquer tipo de ticket: fiscal ou parametrização, erro ou bug, dúvida de uso, dados ou banco, instalação ou lentidão. Use quando o usuário disser "analisa o ticket ADP-XXXX", "analisar ticket", "faz a análise do chamado", "olha esse ticket pra mim", "prepara o atendimento do ADP-...", "como eu oriento o cliente nesse ticket" ou colar uma chave de ticket (ADP-, SAD-, PI-...) pedindo análise, mesmo sem dizer "skill".
+description: Faz a análise completa de um ticket de suporte (Jira, RZ Business/Adaptive) para o analista atender em ~10 minutos. Lê o ticket, os relacionados e os casos parecidos (Jira e Discord), pesquisa legislação ou documentação na web quando precisa, consulta o RZ do cliente instalado na AppData só para leitura, cruza planilhas e monta a pasta do cliente em E:\Suporte N2\Clientes com a análise, a mensagem pronta e o roteiro da conversa. Serve para qualquer tipo de ticket: fiscal ou parametrização, erro ou bug, dúvida de uso, dados ou banco, instalação ou lentidão. Use quando o usuário disser "analisa o ticket ADP-XXXX", "analisar ticket", "faz a análise do chamado", "olha esse ticket pra mim", "prepara o atendimento do ADP-...", "como eu oriento o cliente nesse ticket" ou colar uma chave de ticket (ADP-, SAD-, PI-...) pedindo análise, mesmo sem dizer "skill".
 ---
 
 # Analisar ticket
@@ -84,15 +84,41 @@ Use `scripts/ler_xlsx.py`, que lê xlsx sem openpyxl, e um script de cruzamento 
 
 ### 6. Montar a pasta do cliente
 
-Na Área de Trabalho (`[Environment]::GetFolderPath('Desktop')`, que pode estar no OneDrive), crie uma pasta com o **nome da instância** (ex.: `nomedocliente`). Se a pasta já existir, acrescente os arquivos sem apagar nada.
+Todo o material de suporte fica centralizado em `E:\Suporte N2`. A pasta do cliente é `E:\Suporte N2\Clientes\<instancia>`, com o **nome da instância** (o nome do banco, ex.: `viarural`, `geracaomateriaismoveis`). Não use a Área de Trabalho.
+
+**Onde colocar os arquivos deste ticket:**
+- **Cliente novo** (a pasta não existe): crie a pasta da instância e coloque os arquivos direto nela.
+- **Cliente que já tem pasta:** crie `<instancia>\<TICKET>\` (ex.: `ADP-101983\`) e monte a estrutura abaixo dentro dela, para não misturar com tickets anteriores. Backups do banco e certificados ficam no nível da instância, porque servem para todos os tickets.
+- Nunca apague nem sobrescreva nada que já esteja lá. Se um nome repetir, acrescente ` (2)`.
+
+**Padrão das subpastas** (o mesmo de todas as pastas em `Clientes`): subpastas numeradas por tipo, criando **só as que forem usadas**, numeradas em sequência nesta ordem:
+
+| Subpasta | O que vai |
+|---|---|
+| `Planilhas` | o que pode ir para o cliente ou a contabilidade, exportações do sistema |
+| `Scripts SQL` | consultas e scripts de correção (proposta) |
+| `Notas e XMLs` | XML de NF-e/NFC-e/CT-e/MDF-e, tx2 de NFS-e, DANFE |
+| `Arquivos SPED` | EFD ICMS/IPI e afins |
+| `Logs e erros` | logs do sistema, mensagens de erro, logs SQL (json) |
+| `Documentos` | PDFs, notas técnicas, legislação |
+| `Evidencias` | prints e vídeos |
+| `Apoio` | CSV bruto, scripts de cruzamento (.py) e outros arquivos de trabalho |
+| `Backup do banco` | `.backup`, dumps e os `.rar`/`.7z` deles (só no nível da instância) |
+| `Certificado` | `.pfx` / `.p12` (só no nível da instância) |
+| `99 - Versoes antigas e duplicados` | versões anteriores e cópias (sempre 99) |
+
+Se a pasta da instância já tiver uma categoria (ex.: `03 - Logs e erros`), reaproveite essa pasta com o número que ela já tem. Se for criar uma categoria nova numa pasta que já existe, use o próximo número livre.
+
+Os textos do atendimento ficam soltos na raiz da pasta do ticket (ou da instância, se o cliente for novo):
 
 ```
-<instancia>\
+Clientes\<instancia>\                 (ou Clientes\<instancia>\<TICKET>\)
 ├── Roteiro da conversa.md        ← o que o analista lê antes de falar com o cliente
 ├── Mensagem para o cliente.md    ← texto pronto para colar
 ├── Análise <TICKET>.md           ← análise completa com as fontes
-├── 01 - Planilhas\               ← o que pode ir para o cliente ou a contabilidade
-└── 02 - Apoio\                   ← exportações do sistema, CSV bruto, scripts, SQL
+├── 01 - Planilhas\
+├── 02 - Scripts SQL\
+└── ...                           ← só as categorias usadas
 ```
 
 Use os modelos em `references/modelos.md`. Se o ticket for de bug, inclua também o texto para o DEV no formato da skill `subir-dev`.

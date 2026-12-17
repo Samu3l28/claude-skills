@@ -60,7 +60,7 @@ Leia só a seção do tipo identificado. Se o ticket misturar tipos, junte as se
 - **No sistema:** filtros e relatórios para delimitar os registros; exporte para planilha.
 - **SQL:**
   - só consultas (`SELECT`) para análise;
-  - scripts de correção vão em `02 - Apoio` como **proposta**, com conferência antes e depois e a indicação de fazer backup. Use a numeração (`01 - conferencia antes.sql`, `02 - ...`, `03 - conferencia depois.sql`);
+  - scripts de correção vão na subpasta `Scripts SQL` (ex.: `02 - Scripts SQL`) como **proposta**, com conferência antes e depois e a indicação de fazer backup. Use a numeração (`01 - conferencia antes.sql`, `02 - ...`, `03 - conferencia depois.sql`);
   - não execute UPDATE, DELETE nem INSERT.
 - **Entregar:**
   - planilha com os registros afetados;
