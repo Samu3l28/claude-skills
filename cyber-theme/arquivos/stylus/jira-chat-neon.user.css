@@ -1,0 +1,241 @@
+/* ==UserStyle==
+@name         Jira Chat (Chat for JSM) Neon Cyberpunk
+@namespace    neon-cyberpunk
+@version      1.4.0
+@description  Tema escuro roxo e ciano para o Chat for JSM (Spartez/Appfire) que abre dentro do Jira.
+@author       samuel-local
+==/UserStyle== */
+@-moz-document domain("spartez-software.com"), domain("chat.appfire.app") {
+  html, body {
+    color-scheme: dark;
+    --ds-surface: #0d0a1c !important;
+    --ds-surface-hovered: #17112e !important;
+    --ds-surface-pressed: #1d1538 !important;
+    --ds-surface-overlay: #140e2a !important;
+    --ds-surface-overlay-hovered: #1d1538 !important;
+    --ds-surface-overlay-pressed: #261c48 !important;
+    --ds-surface-raised: #140e2a !important;
+    --ds-surface-raised-hovered: #1d1538 !important;
+    --ds-surface-raised-pressed: #261c48 !important;
+    --ds-surface-sunken: #0a0716 !important;
+    --ds-elevation-surface-default: #0d0a1c !important;
+    --ds-elevation-surface-sunken: #0a0716 !important;
+    --ds-elevation-surface-raised: #140e2a !important;
+    --ds-elevation-surface-overlay: #140e2a !important;
+    --ds-background-input: #0a0716 !important;
+    --ds-background-input-hovered: #110c22 !important;
+    --ds-background-input-pressed: #0a0716 !important;
+    --ds-background-neutral: #b04dff1f !important;
+    --ds-background-neutral-hovered: #b04dff33 !important;
+    --ds-background-neutral-pressed: #b04dff4d !important;
+    --ds-background-neutral-subtle-hovered: #b04dff1f !important;
+    --ds-background-neutral-subtle-pressed: #b04dff33 !important;
+    --ds-background-selected: #2a1450 !important;
+    --ds-background-selected-hovered: #3a1a6e !important;
+    --ds-background-selected-pressed: #4a1f8a !important;
+    --ds-background-selected-bold: #b04dff !important;
+    --ds-background-selected-bold-hovered: #c46cff !important;
+    --ds-background-selected-bold-pressed: #cf94ff !important;
+    --ds-background-brand-subtlest: #2a1450 !important;
+    --ds-background-brand-subtlest-hovered: #3a1a6e !important;
+    --ds-background-brand-subtlest-pressed: #4a1f8a !important;
+    --ds-background-brand-bold: #b04dff !important;
+    --ds-background-brand-bold-hovered: #c46cff !important;
+    --ds-background-brand-bold-pressed: #cf94ff !important;
+    --ds-text: #efeaff !important;
+    --ds-text-subtle: #c9bff0 !important;
+    --ds-text-subtlest: #9d92cc !important;
+    --ds-text-selected: #22e6ff !important;
+    --ds-text-brand: #22e6ff !important;
+    --ds-text-inverse: #0a0716 !important;
+    --ds-link: #22e6ff !important;
+    --ds-link-pressed: #7ff3ff !important;
+    --ds-link-visited: #cf94ff !important;
+    --ds-border: #b04dff2e !important;
+    --ds-border-bold: #6a5f9e !important;
+    --ds-border-input: #4a3f7a !important;
+    --ds-border-selected: #22e6ff !important;
+    --ds-border-focused: #22e6ff !important;
+    --ds-border-brand: #b04dff !important;
+    --ds-icon: #c9bff0 !important;
+    --ds-icon-subtle: #9d92cc !important;
+    --ds-icon-selected: #22e6ff !important;
+    --ds-icon-brand: #22e6ff !important;
+  }
+  html, body {
+    background:
+      radial-gradient(ellipse 55% 40% at 5% 0%, rgba(176,77,255,.18), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 98% 100%, rgba(34,230,255,.10), transparent 70%),
+      linear-gradient(rgba(176,77,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(176,77,255,.045) 1px, transparent 1px),
+      #0a0716 !important;
+    background-size: auto, auto, 40px 40px, 40px 40px, auto !important;
+    background-attachment: fixed !important;
+    color: #efeaff !important;
+  }
+  ::selection { background: rgba(176,77,255,.55); color: #fff; }
+  * { scrollbar-color: rgba(176,77,255,.45) transparent; }
+
+  /* tudo que é fundo branco fixo (cor ou degradê) vira transparente: o fundo neon aparece.
+     :where() deixa a regra com peso zero, para as regras de baixo sempre ganharem. */
+  :where(body *:not(img):not(svg):not(svg *):not(video):not(canvas):not(.chat-message):not(.aui-lozenge):not([class*="ozenge"]):not(.add-content):not(.throbber):not(.typing):not([class*="avatar"]):not([class*="Avatar"]):not(.marker):not(.send-message):not(.message-entry-send-button):not(input[type="checkbox"]):not(input[type="radio"])) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  :where(body *:not(a):not([class*="ozenge"]):not(.aui-lozenge)) { color: #efeaff !important; }
+  /* textos fracos ficam legíveis (sem transparência apagando) */
+  :where(body *) { opacity: 1; }
+  #support-chat-supporter-dashboard small, #support-chat-supporter-dashboard time,
+  .message-time, .date, [class*="subtle"], [class*="secondary"] { color: #9d92cc !important; }
+  a, a * { color: #22e6ff !important; }
+
+  /* painéis e divisórias */
+  .chat-panel, .dashboard-chat-panel, .support-chat-conversation-list, .dashboard-header,
+  [class*="panel"], [class*="Panel"], [class*="sidebar"], [class*="Sidebar"] {
+    border-color: rgba(176,77,255,.22) !important;
+  }
+  /* uma cor para cada coluna */
+  .chats-list, .conversations-panel, .conversations-wrapper, .conversations-header { background-color: #120a29 !important; }
+  .chats-list { border-right: 1px solid rgba(176,77,255,.35) !important; }
+  .chat-wrapper, .chat-wrapper.no-issue { background-color: #08061a !important; }
+  .chat-panel, .dashboard-chat-panel {
+    background-color: #1b0f36 !important;
+    border-left: 1px solid rgba(34,230,255,.40) !important;
+    box-shadow: -10px 0 28px rgba(176,77,255,.14) !important;
+  }
+  /* lateral direita (Details / Chat information): cartões sólidos, que também escondem o menu de status */
+  .chat-panel .collapsible, .collapsible {
+    background-color: #1f1242 !important;
+    background-image: linear-gradient(180deg, rgba(176,77,255,.16), rgba(34,230,255,.03) 60%, transparent) !important;
+    border: 1px solid rgba(176,77,255,.45) !important; border-radius: 10px !important;
+    box-shadow: 0 0 18px rgba(176,77,255,.16), inset 0 1px 0 rgba(255,255,255,.04) !important;
+    margin-top: 12px !important; padding-bottom: 4px !important;
+  }
+  .collapsible > :first-child, .collapsible > .header, .collapsible h3, .collapsible h4 {
+    color: #7ff3ff !important; font-weight: 700 !important; letter-spacing: .4px;
+    text-shadow: 0 0 8px rgba(34,230,255,.45);
+  }
+  .collapsible > :first-child { border-bottom: 1px solid rgba(34,230,255,.22) !important; }
+  .collapsible button.collapse-button, .collapsible .collapse-button {
+    background-color: #2c1a55 !important; border: 1px solid rgba(176,77,255,.5) !important; border-radius: 6px !important;
+  }
+  .chat-panel .field-name, .chat-panel .field-label, .chat-panel .field-group, .chat-panel h2, .chat-panel label:not(:has(input)) {
+    color: #cf94ff !important; font-weight: 600 !important;
+  }
+  .chat-panel .field-value, .chat-panel .value, .chat-panel .field-value * { color: #f3efff !important; }
+  .chat-panel .field-wrapper, .chat-panel .field-container {
+    border-bottom: 1px dashed rgba(176,77,255,.16) !important; padding-bottom: 8px !important; margin-bottom: 8px !important;
+  }
+  .chat-panel .field-wrapper:last-child, .chat-panel .field-container:last-child { border-bottom: none !important; }
+  .chat-panel input[type="checkbox"] { accent-color: #22e6ff; }
+  /* botão de status (Em Progresso) e chave do ticket */
+  .chat-panel .dropdown-container > button, .chat-panel .issue-status button, .chat-panel [class*="status"] > button {
+    background-color: #2a1652 !important; border: 1px solid #22e6ff !important; color: #7ff3ff !important;
+    box-shadow: 0 0 10px rgba(34,230,255,.35) !important; border-radius: 6px !important;
+  }
+  .chat-panel .issue-key, .chat-panel .issue-link, .chat-panel .issue-key * { color: #22e6ff !important; text-shadow: 0 0 8px rgba(34,230,255,.5); font-weight: 700 !important; }
+  .dashboard-header, .chat-header { background-color: #150c30 !important; border-bottom: 1px solid rgba(176,77,255,.25) !important; }
+  .dashboard-header-tab[data-active="true"] { color: #22e6ff !important; text-shadow: 0 0 8px rgba(34,230,255,.5); }
+  .dashboard-header-tab-separator { background: rgba(176,77,255,.3) !important; }
+  hr, [class*="separator"], [class*="divider"] { border-color: rgba(176,77,255,.22) !important; }
+  * { border-color: rgba(176,77,255,.18); }
+
+  /* lista de conversas */
+  .chat-conversation, .chat-bot-conversation, [class*="conversation-elements"] {
+    border-bottom: 1px solid rgba(176,77,255,.14) !important;
+  }
+  .chat-conversation:hover, .chat-bot-conversation:hover, .conversation-clicked:hover { background-color: #1c1240 !important; }
+  .conversation-selected, .conversation-clicked, .chat-bot-conversation-clicked, [class*="selected"]:not(.chat-message) {
+    background-color: #2a1652 !important;
+    box-shadow: inset 3px 0 0 #22e6ff !important;
+  }
+  .conversation-unresponded, .conversation-unresponded * { font-weight: 600; }
+  .conversation-key, .conversation-key * { color: #22e6ff !important; }
+
+  /* etiquetas FILA / EM PROGRESSO / CONCLUÍDO */
+  .aui-lozenge, [class*="lozenge"], [class*="Lozenge"] {
+    background-color: #2c1752 !important; color: #e4d0ff !important;
+    border: 1px solid rgba(176,77,255,.45) !important;
+  }
+  .aui-lozenge-success, [class*="lozenge"][class*="success"] { background-color: #0f2e26 !important; color: #3dffa8 !important; border-color: rgba(61,255,168,.4) !important; }
+  .aui-lozenge-current, .aui-lozenge-inprogress, [class*="lozenge"][class*="progress"], [class*="lozenge"][class*="current"] { background-color: #0d2a3c !important; color: #7ff3ff !important; border-color: rgba(34,230,255,.45) !important; }
+
+  /* balões de mensagem */
+  .chat-message {
+    background-color: #1a1238 !important; color: #efeaff !important;
+    border: 1px solid rgba(176,77,255,.28) !important;
+  }
+  .chat-message.my, .chat-message.my.agent, .message-from-agent .chat-message {
+    background: linear-gradient(135deg, #3a1a6e, #2a1450) !important; color: #fff !important;
+    border-color: rgba(34,230,255,.35) !important; box-shadow: 0 0 12px rgba(176,77,255,.25) !important;
+  }
+  .chat-message *, .chat-message.chatBot h1 { color: inherit !important; }
+  .chat-message a { color: #7ff3ff !important; }
+  .chat-message.error, .chat-message.my.error { background: #3a2a10 !important; color: #ffd98a !important; border-color: #ffb84d66 !important; }
+  .chat-message.resolution { background: #0f3a2a !important; color: #3dffa8 !important; }
+  .chat-message.progress { background: #4a1f8a !important; color: #efeaff !important; }
+  .message-internal-note-message, .message-internal-note-message .chat-message { background: #2e2410 !important; color: #ffe39a !important; }
+
+  /* campo de digitar */
+  .message-entry, .message-entry-flex {
+    background-color: #110c22 !important; border-top: 1px solid rgba(176,77,255,.3) !important;
+  }
+  .message-entry .message-entry-flex[data-is-agent-note] { background-color: #14234a !important; }
+  .message-entry .message-entry-flex[data-is-internal-note] { background-color: #2e2410 !important; }
+  textarea, input:not([type="checkbox"]):not([type="radio"]), select, [contenteditable="true"] {
+    background-color: #0a0716 !important; color: #efeaff !important;
+    border: 1px solid #4a3f7a !important; caret-color: #22e6ff !important;
+  }
+  textarea:focus, input:focus, [contenteditable="true"]:focus { border-color: #22e6ff !important; box-shadow: 0 0 0 1px #22e6ff55 !important; outline: none !important; }
+  textarea::placeholder, input::placeholder { color: #6a5f9e !important; }
+  .message-entry button.add-content { filter: invert(1) hue-rotate(200deg) brightness(1.2); }
+  .message-entry button.send-message, .message-entry-send-button, .message-button-main {
+    background-color: #b04dff !important; color: #fff !important; box-shadow: 0 0 12px rgba(176,77,255,.6) !important;
+  }
+  .message-entry button.send-message:hover { background-color: #c46cff !important; }
+  .message-entry button.send-message:disabled { background-color: #3a2f5e !important; box-shadow: none !important; }
+
+  /* botões, menus e pop-ups */
+  button:not(.add-content):not(.send-message), .aui-button {
+    background-color: #22153e !important; color: #efeaff !important; border-color: rgba(176,77,255,.35) !important;
+  }
+  button:not(.add-content):not(.send-message):hover, .aui-button:hover { background-color: #33205a !important; }
+  .aui-button-primary { background-color: #b04dff !important; color: #fff !important; }
+  [role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"], .aui-dropdown2, .aui-dialog2, .aui-dialog2-content, .aui-dialog2-header, .aui-dialog2-footer, .support-chat-dialog, .support-chat-dialog-content {
+    background-color: #140e2a !important; color: #efeaff !important; border-color: rgba(176,77,255,.35) !important;
+  }
+  .dropdown-menu, .dropdown-list, .dropdown-wrapper .menu { background-color: #140e2a !important; border: 1px solid rgba(176,77,255,.4) !important; }
+  [role="menuitem"]:hover, [role="option"]:hover, .aui-dropdown2 a:hover, .dropdown-item:hover { background-color: #2c1a55 !important; }
+  .chat-header .marker.online, .chat-header .marker.offline { border-color: #0d0a1c !important; }
+  .chat-header .marker.online { background: #3dffa8 !important; box-shadow: 0 0 6px #3dffa8; }
+  .chat-disabled-banner { background: #2a1450 !important; color: #efeaff !important; }
+
+  /* conversa selecionada: texto bem claro */
+  .conversation-selected *, .conversation-clicked *, [class*="selected"] * { color: #ffffff !important; }
+  .conversation-selected .conversation-key *, .conversation-selected a { color: #22e6ff !important; }
+
+  /* caixas de seleção (filtro "Meus Andamentos", status "Em Progresso") e suas listas */
+  .select2-container .select2-choice, .select2-container .select2-choices, .select2-container-multi .select2-choices,
+  .aui-select2-container .select2-choice, select, .aui-select, [class*="select"] [class*="control"], [class*="Select"] [class*="control"] {
+    background-color: #0a0716 !important; color: #efeaff !important; border: 1px solid #4a3f7a !important; box-shadow: none !important;
+  }
+  .select2-drop, .select2-results, .select2-search, .select2-drop-active, .aui-select2-drop, [class*="menu"][class*="select"], [class*="Select"][class*="menu"] {
+    background-color: #140e2a !important; color: #efeaff !important; border-color: rgba(176,77,255,.4) !important;
+  }
+  .select2-results .select2-highlighted, .select2-results li:hover { background-color: #2c1a55 !important; }
+
+  /* cabeçalho da conversa e cartões do painel da direita */
+  .chat-header, [class*="conversation-header"], [class*="chat-title"], [class*="ChatHeader"] {
+    background-color: rgba(20,14,42,.9) !important; border-bottom: 1px solid rgba(176,77,255,.3) !important;
+  }
+  [class*="card"], [class*="Card"], [class*="details"], [class*="Details"], [class*="info"], [class*="Info"] {
+    border-color: rgba(176,77,255,.28) !important;
+  }
+
+  /* foto quebrada do solicitante: esconde o texto alternativo que ficava por cima do nome */
+  img { color: transparent !important; font-size: 0 !important; }
+
+  /* ícones cinza escuros ficam claros */
+  #support-chat-supporter-dashboard svg:not([class*="avatar"]) { color: #c9bff0; }
+  img[src$=".svg"]:not([class*="avatar"]):not([class*="Avatar"]):not(.chatbot-avatar) { filter: invert(.85) hue-rotate(200deg); }
+}

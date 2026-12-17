@@ -1,0 +1,60 @@
+/* ==UserStyle==
+@name         Google Chat Neon Cyberpunk
+@namespace    neon-cyberpunk
+@version      1.0.0
+@description  Tema escuro roxo e ciano para o Google Chat (site separado e dentro do Gmail).
+@author       samuel-local
+==/UserStyle== */
+@-moz-document domain("chat.google.com"), url-prefix("https://mail.google.com/chat/") {
+  :root, html, body, body * {
+    color-scheme: dark;
+    --gm3-sys-color-background: #0a0716 !important;
+    --gm3-sys-color-surface: #0d0a1c !important;
+    --gm3-sys-color-surface-dim: #0a0716 !important;
+    --gm3-sys-color-surface-bright: #2a1f52 !important;
+    --gm3-sys-color-surface-container-lowest: #0a0716 !important;
+    --gm3-sys-color-surface-container-low: #110c22 !important;
+    --gm3-sys-color-surface-container: #140e2a !important;
+    --gm3-sys-color-surface-container-high: #1d1538 !important;
+    --gm3-sys-color-surface-container-highest: #261c48 !important;
+    --gm3-sys-color-surface-variant: #1d1538 !important;
+    --gm3-sys-color-on-background: #efeaff !important;
+    --gm3-sys-color-on-surface: #efeaff !important;
+    --gm3-sys-color-on-surface-variant: #c9bff0 !important;
+    --gm3-sys-color-outline: #6a5f9e !important;
+    --gm3-sys-color-outline-variant: #2e2650 !important;
+    --gm3-sys-color-primary: #22e6ff !important;
+    --gm3-sys-color-on-primary: #0a0716 !important;
+    --gm3-sys-color-primary-container: #4a1f8a !important;
+    --gm3-sys-color-on-primary-container: #efeaff !important;
+    --gm3-sys-color-primary-fixed: #cf94ff !important;
+    --gm3-sys-color-primary-fixed-dim: #b04dff !important;
+    --gm3-sys-color-inverse-primary: #b04dff !important;
+    --gm3-sys-color-secondary: #cf94ff !important;
+    --gm3-sys-color-on-secondary: #0a0716 !important;
+    --gm3-sys-color-secondary-container: #3a1a6e !important;
+    --gm3-sys-color-on-secondary-container: #efeaff !important;
+    --gm3-sys-color-secondary-fixed: #cf94ff !important;
+    --gm3-sys-color-secondary-fixed-dim: #b04dff !important;
+    --gm3-sys-color-tertiary: #ff4fd8 !important;
+    --gm3-sys-color-tertiary-container: #5a1650 !important;
+    --gm3-sys-color-on-tertiary-container: #ffd6f5 !important;
+    --gm3-sys-color-inverse-surface: #efeaff !important;
+    --gm3-sys-color-inverse-on-surface: #17112e !important;
+    --gm3-sys-color-error: #ff3d7f !important;
+  }
+  html, body {
+    background:
+      radial-gradient(ellipse 55% 40% at 5% 0%, rgba(176,77,255,.25), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 98% 100%, rgba(34,230,255,.15), transparent 70%),
+      linear-gradient(rgba(176,77,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(176,77,255,.06) 1px, transparent 1px),
+      #0a0716 !important;
+    background-size: auto, auto, 40px 40px, 40px 40px, auto !important;
+    background-attachment: fixed !important;
+    color: #efeaff;
+  }
+  ::selection { background: rgba(176,77,255,.55); color: #fff; }
+  * { scrollbar-color: rgba(176,77,255,.4) transparent; }
+  [contenteditable="true"], input, textarea { caret-color: #22e6ff; }
+}

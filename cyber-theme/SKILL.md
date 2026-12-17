@@ -49,7 +49,22 @@ Os arquivos prontos ficam em `arquivos/`, na pasta desta skill (`~/.claude/skill
 
 ## 4. Site no Chrome (Stylus)
 
-O Stylus já está instalado no Chrome do usuário. Os modelos estão em `arquivos/stylus/` (`claude-ai-neon.user.css` e `talkaio-neon.user.css`).
+O Stylus já está instalado no Chrome do usuário. Os estilos prontos estão em `arquivos/stylus/`:
+
+| Arquivo | Site | Como o tema funciona |
+|---|---|---|
+| `claude-ai-neon.user.css` | claude.ai | variáveis do site |
+| `talkaio-neon.user.css` | app.talkaio.com | classes do app |
+| `whatsapp-neon.user.css` | web.whatsapp.com | tokens `--WDS-*` |
+| `gmail-neon.user.css` | mail.google.com | classes ofuscadas fixas (`.nH`, `.zA`, `.AD`, `.a3s`...) |
+| `google-chat-neon.user.css` | chat.google.com (separado e dentro do Gmail) | variáveis `--gm3-sys-color-*` |
+| `jira-neon.user.css` | atlassian.net | tokens `--ds-*` |
+| `jira-chat-neon.user.css` | Chat for JSM (iframe `chat-api.spartez-software.com`) | tokens `--ds-*` + fundo transparente com `:where()` + cores por coluna |
+
+Lições que valem para qualquer site:
+- **Conteúdo em iframe de outro domínio** (como o Chat for JSM dentro do Jira) não pega o estilo do site principal. Ache o domínio do iframe (`new URL(iframe.src).hostname`) e escreva um estilo para ele. Se o iframe não abre sozinho, baixe o bundle JS público do app e tire dele as classes e cores.
+- Para apagar fundos brancos fixos em massa, use `:where(body *:not(...)) { background-color: transparent !important; background-image: none !important; }`. O `:where()` deixa peso zero, então as regras específicas de baixo ganham.
+- **Não use `background-color: inherit` em tudo**: peças invisíveis por cima do texto viram tarjas e cortam letras. Deixe sólido só os cartões que escondiam menus atrás deles.
 1. Abra o site no Chrome (claude-in-chrome) e investigue com JS: framework, variáveis CSS (`:root`), classes de cor usadas e fundos grandes.
 2. Escreva um `<site>-neon.user.css` com cabeçalho `==UserStyle==` e `@-moz-document domain("<dominio>")`. Sobrescreva com `!important`.
 3. Faça uma prévia injetando um `<style id="neon-preview">` via JS e tire um print.

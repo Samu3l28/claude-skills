@@ -1,0 +1,80 @@
+/* ==UserStyle==
+@name         Jira Neon Cyberpunk
+@namespace    neon-cyberpunk
+@version      1.0.0
+@description  Tema escuro roxo e ciano para o Jira (Atlassian), igual ao tema do Claude.
+@author       samuel-local
+==/UserStyle== */
+@-moz-document domain("atlassian.net") {
+  html, html[data-color-mode], html[data-color-mode] body {
+    color-scheme: dark;
+    --ds-surface: #0d0a1c !important;
+    --ds-surface-hovered: #17112e !important;
+    --ds-surface-pressed: #1d1538 !important;
+    --ds-surface-overlay: #140e2a !important;
+    --ds-surface-overlay-hovered: #1d1538 !important;
+    --ds-surface-overlay-pressed: #261c48 !important;
+    --ds-surface-raised: #140e2a !important;
+    --ds-surface-raised-hovered: #1d1538 !important;
+    --ds-surface-raised-pressed: #261c48 !important;
+    --ds-surface-sunken: #0a0716 !important;
+    --ds-elevation-surface-default: #0d0a1c !important;
+    --ds-elevation-surface-sunken: #0a0716 !important;
+    --ds-elevation-surface-raised: #140e2a !important;
+    --ds-elevation-surface-overlay: #140e2a !important;
+    --ds-background-input: #0a0716 !important;
+    --ds-background-input-hovered: #110c22 !important;
+    --ds-background-input-pressed: #0a0716 !important;
+    --ds-background-neutral: #b04dff1f !important;
+    --ds-background-neutral-hovered: #b04dff33 !important;
+    --ds-background-neutral-pressed: #b04dff4d !important;
+    --ds-background-neutral-subtle-hovered: #b04dff1f !important;
+    --ds-background-neutral-subtle-pressed: #b04dff33 !important;
+    --ds-background-selected: #2a1450 !important;
+    --ds-background-selected-hovered: #3a1a6e !important;
+    --ds-background-selected-pressed: #4a1f8a !important;
+    --ds-background-selected-bold: #b04dff !important;
+    --ds-background-selected-bold-hovered: #c46cff !important;
+    --ds-background-selected-bold-pressed: #cf94ff !important;
+    --ds-background-brand-subtlest: #2a1450 !important;
+    --ds-background-brand-subtlest-hovered: #3a1a6e !important;
+    --ds-background-brand-subtlest-pressed: #4a1f8a !important;
+    --ds-background-brand-bold: #b04dff !important;
+    --ds-background-brand-bold-hovered: #c46cff !important;
+    --ds-background-brand-bold-pressed: #cf94ff !important;
+    --ds-text: #efeaff !important;
+    --ds-text-subtle: #c9bff0 !important;
+    --ds-text-subtlest: #9d92cc !important;
+    --ds-text-selected: #22e6ff !important;
+    --ds-text-brand: #22e6ff !important;
+    --ds-text-inverse: #0a0716 !important;
+    --ds-link: #22e6ff !important;
+    --ds-link-pressed: #7ff3ff !important;
+    --ds-link-visited: #cf94ff !important;
+    --ds-border: #b04dff2e !important;
+    --ds-border-bold: #6a5f9e !important;
+    --ds-border-input: #4a3f7a !important;
+    --ds-border-selected: #22e6ff !important;
+    --ds-border-focused: #22e6ff !important;
+    --ds-border-brand: #b04dff !important;
+    --ds-icon: #c9bff0 !important;
+    --ds-icon-subtle: #9d92cc !important;
+    --ds-icon-selected: #22e6ff !important;
+    --ds-icon-brand: #22e6ff !important;
+  }
+  body {
+    background:
+      radial-gradient(ellipse 55% 40% at 5% 0%, rgba(176,77,255,.22), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 98% 100%, rgba(34,230,255,.13), transparent 70%),
+      linear-gradient(rgba(176,77,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(176,77,255,.05) 1px, transparent 1px),
+      #0a0716 !important;
+    background-size: auto, auto, 40px 40px, 40px 40px, auto !important;
+    background-attachment: fixed !important;
+  }
+  ::selection { background: rgba(176,77,255,.55); color: #fff; }
+  * { scrollbar-color: rgba(176,77,255,.4) transparent; }
+  [contenteditable="true"], input, textarea { caret-color: #22e6ff; }
+  /* botões principais com brilho */
+  button[data-testid*="create"], [data-testid="atlassian-navigation--create-button"] { box-shadow: 0 0 12px rgba(176,77,255,.55) !important; }
+}

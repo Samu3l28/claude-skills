@@ -1,0 +1,148 @@
+/* ==UserStyle==
+@name         Gmail Neon Cyberpunk
+@namespace    neon-cyberpunk
+@version      1.3.0
+@description  Tema escuro roxo e ciano para o Gmail, igual ao tema do Claude.
+@author       samuel-local
+==/UserStyle== */
+@-moz-document domain("mail.google.com") {
+  :root { color-scheme: dark; }
+  /* fundo geral com halos e grade */
+  body, body.aAU, .wl {
+    background:
+      radial-gradient(ellipse 55% 40% at 5% 0%, rgba(176,77,255,.25), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 98% 100%, rgba(34,230,255,.15), transparent 70%),
+      linear-gradient(rgba(176,77,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(176,77,255,.06) 1px, transparent 1px),
+      #0a0716 !important;
+    background-size: auto, auto, 40px 40px, 40px 40px, auto !important;
+    background-attachment: fixed !important;
+    color: #efeaff !important;
+  }
+  ::selection { background: rgba(176,77,255,.55); color: #fff; }
+  * { scrollbar-color: rgba(176,77,255,.4) transparent; }
+
+  /* textos gerais */
+  .wl, .nH, .aeN, .bkK, .ae4, .Cp, .G-atb, .aKh { color: #efeaff !important; }
+  .nU a, .n0, .bsU, .TN, .aio, .nU, .J-Ke, .TO .n0 { color: #c9bff0 !important; }
+  .Dj, .ts, .amH, .aKz, .G-Ni, .T-I-J3 + span { color: #9d92cc !important; }
+
+  /* barra de busca */
+  form.bas, form.aJf, .gb_4d { background: #17112e !important; border: 1px solid rgba(176,77,255,.35) !important; box-shadow: 0 0 12px rgba(176,77,255,.18) !important; }
+  form.bas input, .gb_4d input { color: #efeaff !important; caret-color: #22e6ff; }
+  form.bas input::placeholder, .gb_4d input::placeholder { color: #9d92cc !important; }
+  form.bas:focus-within, .gb_4d:focus-within { border-color: #22e6ff !important; box-shadow: 0 0 0 1px #22e6ff, 0 0 14px rgba(34,230,255,.35) !important; }
+
+  /* botão Escrever */
+  .T-I.T-I-KE, .T-I-KE.L3 {
+    background: linear-gradient(90deg, #9a3cf0, #b04dff) !important; color: #fff !important;
+    box-shadow: 0 0 14px rgba(176,77,255,.6) !important; border: 0 !important;
+  }
+  .T-I-KE:hover { filter: brightness(1.15); }
+
+  /* menu lateral */
+  .TO:hover, .TO.NQ { background: rgba(176,77,255,.14) !important; }
+  .TO.nZ, .TO.aiq, .TO.nZ.aiq {
+    background: rgba(176,77,255,.32) !important;
+    box-shadow: inset 3px 0 0 #22e6ff, 0 0 12px rgba(176,77,255,.35) !important;
+  }
+  .TO.nZ .nU a, .TO.nZ .bsU, .TO.aiq .nU a, .TO.aiq .bsU { color: #fff !important; }
+
+  /* área da lista */
+  .nH.nn, div.Tm, .aeJ, .Tm.aeJ, .bkK > .nH, .ae4, .Cp, .aDP, .bGI {
+    background: rgba(13,10,28,.82) !important;
+  }
+  div.Tm.aeJ { border: 1px solid rgba(176,77,255,.30) !important; border-radius: 16px !important; box-shadow: 0 0 20px rgba(176,77,255,.14) !important; }
+  .aeH, .G-atb, .aqK, .aDM, .aKh, .D.E.G-atb { background: transparent !important; }
+
+  /* abas (Principal, Promoções...) */
+  .aKz, .aAy .aKz { color: #9d92cc !important; }
+  .aAy[aria-selected="true"] .aKz { color: #22e6ff !important; }
+  .aAy[aria-selected="true"] .aKu, .aAy .aKu { background: #22e6ff !important; }
+  .aKe-aLe, .aKe-aLe .aKz { border-color: rgba(176,77,255,.25) !important; }
+
+  /* linhas de e-mail */
+  tr.zA { background: transparent !important; border-bottom: 1px solid rgba(176,77,255,.12) !important; }
+  tr.zA.yO { background: rgba(23,17,46,.55) !important; }
+  tr.zA.zE { background: rgba(13,10,28,.35) !important; }
+  tr.zA.zE .bog, tr.zA.zE .yW span, tr.zA.zE .zF, tr.zA.zE .xW span { color: #ffffff !important; }
+  tr.zA.zE .yW span, tr.zA.zE .zF { text-shadow: 0 0 8px rgba(34,230,255,.25); }
+  tr.zA .bog, tr.zA .yW span, tr.zA .yP { color: #c9bff0 !important; }
+  tr.zA .y2, tr.zA .Zt { color: #9d92cc !important; }
+  tr.zA .xW span, tr.zA .xW { color: #9d92cc !important; }
+  tr.zA.zE .xW span { color: #22e6ff !important; }
+  tr.zA:hover { background: rgba(176,77,255,.16) !important; box-shadow: inset 2px 0 0 #22e6ff, 0 1px 6px rgba(0,0,0,.4) !important; }
+  tr.zA.x7, tr.zA.btb { background: rgba(176,77,255,.28) !important; }
+
+  /* ícones (sprites escuros -> claros) */
+  .T-I-J3, .asa, .aoH, .ar9, .aqJ .amJ, .T-KT .bqY, .xY .T-KT, .oZ-jc, .bjy, .T-Jo, .aT5-aOt-I-JX-Jw, .Xy {
+    filter: invert(.88) sepia(.3) hue-rotate(220deg) saturate(2.2) !important;
+  }
+  svg, .gb_e svg { fill: currentColor; }
+  .gb_e, .gb_Ac, header [role="button"] { color: #c9bff0 !important; }
+  .T-KT.T-KT-Jp::before { filter: none !important; }
+
+  /* menus, janelas e caixas de diálogo */
+  .J-M, .J-M-Jz, .aXjCH, .Kj-JD, .aHl, [role="menu"], [role="dialog"], [role="listbox"], .gb_Pa, .a3E {
+    background-color: #110c22 !important; color: #efeaff !important;
+    border: 1px solid rgba(176,77,255,.35) !important; box-shadow: 0 10px 30px rgba(0,0,0,.6) !important;
+  }
+  .J-N, .J-N *, [role="menuitem"], [role="option"] { color: #efeaff !important; }
+  .J-N-JT, .J-N:hover, [role="menuitem"]:hover, [role="option"]:hover { background: rgba(176,77,255,.2) !important; }
+
+  /* janela de escrever e-mail */
+  .AD .l.m, .nH.Hy .l.m, .aDg { background:#1d1538 !important; color:#efeaff !important; border-bottom:1px solid rgba(176,77,255,.35) !important; }
+  .aYF { background:transparent !important; border:0 !important; color:#efeaff !important; }
+  .AD .l.m *, .aYF * { color:#efeaff !important; }
+  .AD .aGb, .AD .RuSUmb, .AD .aGb *, .AD .afV, .AD .akl, .AD .vR, .AD .aXjCH, .AD .wO, .AD .aoD { background-color:transparent !important; color:#efeaff !important; }
+  .AD .vR .vN, .AD .afV .akl, .AD [data-hovercard-id] { background:rgba(176,77,255,.22) !important; border:1px solid rgba(176,77,255,.4) !important; color:#efeaff !important; border-radius:12px; }
+  .AD input, .AD textarea { background:transparent !important; color:#efeaff !important; caret-color:#22e6ff; }
+  .AD input::placeholder, .AD .aoD .aB { color:#9d92cc !important; }
+  .AD .aoD, .AD .aoT, .AD .aB, .AD .agP { border-color:rgba(176,77,255,.25) !important; }
+  .AD .qz, .AD td.Ap, .AD .Ar, .AD .Au, .AD .Am, .AD .aO7, .AD .Ar.Au > div, .AD table.iN, .AD .iN td, .AD, .nH.Hd, .aaZ, .fX { background-color:#110c22 !important; color:#efeaff !important; }
+  .AD .Am.editable, .AD [contenteditable="true"] { background:#110c22 !important; color:#efeaff !important; caret-color:#22e6ff; }
+  .AD .gmail_signature, .AD .gmail_quote { color:#c9bff0 !important; }
+  .AD .aDh, .AD .btC, .AD .bAK { background:#17112e !important; border-top:1px solid rgba(176,77,255,.25) !important; }
+  .AD .btC .J-Z-I, .AD .btC .aaA, .AD .btC .wG, .AD .btC .J-JN-M-I, .AD .og { filter: invert(.85) sepia(.3) hue-rotate(220deg) saturate(2) !important; }
+  .T-I.J-J5-Ji.aoO, .T-I.aoO { background: linear-gradient(90deg, #9a3cf0, #b04dff) !important; color: #fff !important; box-shadow: 0 0 10px rgba(176,77,255,.55) !important; }
+
+  /* menu lateral legível mesmo com imagem de fundo da conta */
+  .TO .nU a, .TO .n0, .TO .nU, .TO .bsU { color:#efeaff !important; text-shadow:0 1px 3px rgba(0,0,0,.85) !important; }
+
+  /* leitura de e-mail */
+  .nH.a98, .a98.iY, .nH.btDi4d, .btDi4d, .nr.wR, .nr, .ade, .aHU, .Bs.nH.iY, .bAk, .h7, .gs, .adn.ads, .kv, .kQ, .ii.gt { background-color: rgba(13,10,28,.92) !important; }
+  .nH.a98, .a98.iY { border:1px solid rgba(176,77,255,.30) !important; border-radius:16px !important; box-shadow:0 0 20px rgba(176,77,255,.14) !important; }
+  .hP { color:#efeaff !important; text-shadow:0 0 12px rgba(176,77,255,.45); }
+  .gD, .gD span { color:#22e6ff !important; }
+  .g3, .hb, .hb span, .ajB, .go, .iw span { color:#9d92cc !important; }
+  .h7, .kv, .kQ, .adn.ads + .adn, .Bk .G3 { border-color: rgba(176,77,255,.2) !important; }
+  .ams, .bkH, .bkG, .amn button, .btDi4d button { background:rgba(176,77,255,.14) !important; color:#efeaff !important; border:1px solid rgba(176,77,255,.45) !important; }
+  .ams:hover, .btDi4d button:hover { background:rgba(176,77,255,.3) !important; box-shadow:0 0 10px rgba(176,77,255,.4) !important; }
+  .ams *, .btDi4d button * { color:#efeaff !important; }
+  .ams::before, .bkH::before, .bkG::before, .btDi4d svg, .ams svg { filter: invert(1) !important; fill:#efeaff !important; }
+  .T-KT, .zd, .aaq, .hA, .T-KT-Jp, .aqJ { filter: invert(.88) sepia(.3) hue-rotate(220deg) saturate(2.2) !important; }
+  /* corpo: escuro com texto claro; blocos com cor própria (assinaturas, newsletters) ficam como o remetente fez */
+  .a3s.aiL { background:#110c22 !important; color:#efeaff !important; border:1px solid rgba(176,77,255,.22); border-radius:10px; padding:12px; }
+  .a3s.aiL :not([bgcolor]):not([style*="background"]):not([bgcolor] *):not([style*="background"] *):not(img):not(a) { color:#efeaff !important; }
+  .a3s.aiL a:not([bgcolor] *):not([style*="background"] *) { color:#22e6ff !important; }
+  .a3s.aiL .gmail_quote, .a3s.aiL blockquote { border-color:rgba(176,77,255,.4) !important; }
+  .ajR, .ajT { background:#1d1538 !important; }
+
+  /* links e destaques */
+  a:link { color: inherit; }
+  .aKS, .vh { color: #22e6ff !important; }
+  .yIGn2b { background: #b04dff !important; }
+  .bsU { color: #22e6ff !important; }
+
+  /* contraste extra: some com a imagem de fundo do tema da conta e clareia textos secundários */
+  .a4t { background-image:none !important; opacity:0 !important; }
+  .aeN, .aeN .TK { background:rgba(10,7,22,.55) !important; }
+  .TO .nU a, .TO .n0, .TO .nU, .TO .bsU, .aeN .J-Ke, .aeN .aAv { color:#efeaff !important; }
+  .iA.g6, .iA.g6 *, .g6 { color:#c9bff0 !important; }
+  .g3, .g2, .hb, .hb span, .ajB, .go, .iw span, .xW, .xW span, tr.zA .y2, tr.zA .Zt, .Dj, .Dj span { color:#c9bff0 !important; }
+  .DC5CAd, .DC5CAd.kSjt3c { background:#1d1538 !important; border:1px solid rgba(34,230,255,.45) !important; box-shadow:0 0 12px rgba(34,230,255,.2) !important; }
+  .DC5CAd *, .mNKakd { color:#efeaff !important; }
+  .DC5CAd svg { fill:#22e6ff !important; }
+  .a3s.aiL { line-height:1.6; }
+  .asa, .T-I-J3, .ar9, .aqJ .amJ, .T-KT .bqY { filter: invert(1) brightness(1.1) !important; }
+}

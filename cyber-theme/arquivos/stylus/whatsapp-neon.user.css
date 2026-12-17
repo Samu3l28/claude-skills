@@ -1,0 +1,88 @@
+/* ==UserStyle==
+@name         WhatsApp Web Neon Cyberpunk
+@namespace    neon-cyberpunk
+@version      1.0.0
+@description  Tema escuro roxo e ciano para o WhatsApp Web, igual ao tema do Claude.
+@author       samuel-local
+==/UserStyle== */
+@-moz-document domain("web.whatsapp.com") {
+  :root, html body, html body.dark {
+    color-scheme: dark !important;
+    /* destaque: verde -> ciano neon (o verde fica para o "lido"/sucesso) */
+    --WDS-accent: #22e6ff !important;
+    --WDS-accent-RGB: 34, 230, 255 !important;
+    --WDS-accent-deemphasized: #1c1440 !important;
+    --WDS-accent-emphasized: #7ff3ff !important;
+    --WDS-content-action-emphasized: #22e6ff !important;
+    --WDS-content-external-link: #22e6ff !important;
+    --WDS-content-on-accent: #0a0716 !important;
+    --WDS-persistent-always-branded: #b04dff !important;
+    --WDS-content-read: #22e6ff !important;
+    --WDS-systems-bubble-content-business: #cf94ff !important;
+    --WDS-components-filter-surface-selected: rgba(176, 77, 255, .28) !important;
+
+    /* fundos e superfícies */
+    --WDS-app-wash: #0a0716 !important;
+    --WDS-background-wash-plain: #0d0a1c !important;
+    --WDS-background-wash-plain-RGB: 13, 10, 28 !important;
+    --WDS-background-wash-inset: #0d0a1c !important;
+    --WDS-background-elevated-wash-plain: #110c22 !important;
+    --WDS-background-elevated-wash-inset: #110c22 !important;
+    --WDS-surface-default: #0d0a1c !important;
+    --WDS-surface-emphasized: #110c22 !important;
+    --WDS-surface-elevated-default: #17112e !important;
+    --WDS-surface-elevated-emphasized: #1d1538 !important;
+    --WDS-surface-highlight: rgba(176, 77, 255, .16) !important;
+    --WDS-surface-pressed: rgba(176, 77, 255, .28) !important;
+    --WDS-components-active-list-row: rgba(176, 77, 255, .22) !important;
+    --app-background-deeper: #0a0716 !important;
+
+    /* textos e linhas */
+    --WDS-content-default: #efeaff !important;
+    --WDS-content-action-default: #efeaff !important;
+    --WDS-content-deemphasized: #9d92cc !important;
+    --WDS-content-disabled: #4a3f7a !important;
+    --WDS-lines-divider: rgba(176, 77, 255, .18) !important;
+    --WDS-lines-outline-deemphasized: rgba(176, 77, 255, .22) !important;
+    --WDS-lines-outline-default: #4a3f7a !important;
+
+    /* balões e conversa */
+    --WDS-systems-bubble-surface-incoming: #1a1238 !important;
+    --WDS-systems-bubble-surface-outgoing: #3a1a6e !important;
+    --WDS-systems-bubble-surface-system: #17112e !important;
+    --WDS-systems-bubble-surface-business: #17112e !important;
+    --WDS-systems-bubble-surface-e2e: #17112e !important;
+    --WDS-systems-bubble-content-deemphasized: #b7abe6 !important;
+    --WDS-systems-bubble-content-e2e: #ffc23d !important;
+    --WDS-systems-chat-background-wallpaper: #0d0a1c !important;
+    --WDS-systems-chat-foreground-wallpaper: rgba(176, 77, 255, .10) !important;
+    --WDS-systems-chat-surface-composer: #17112e !important;
+    --WDS-systems-chat-surface-tray: #110c22 !important;
+    --WDS-components-badge-muted: rgba(176, 77, 255, .25) !important;
+  }
+
+  ::selection { background: rgba(176, 77, 255, .55); color: #fff; }
+  * { scrollbar-color: rgba(176, 77, 255, .4) transparent; }
+
+  /* halos neon atrás de tudo */
+  #app {
+    background:
+      radial-gradient(ellipse 55% 40% at 8% 0%, rgba(176, 77, 255, .25), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 96% 100%, rgba(34, 230, 255, .16), transparent 70%),
+      #0a0716 !important;
+  }
+  /* fundo da conversa: grade neon por cima do papel de parede */
+  #main [data-asset-chat-background-dark], #main [data-asset-chat-background-light] {
+    opacity: .25 !important;
+  }
+  #main {
+    background-image:
+      linear-gradient(rgba(176, 77, 255, .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(176, 77, 255, .07) 1px, transparent 1px) !important;
+    background-size: 40px 40px !important;
+  }
+  /* borda neon na lista de conversas e no campo de mensagem */
+  #side { border-right: 1px solid rgba(34, 230, 255, .25) !important; }
+  footer [contenteditable="true"] { caret-color: #22e6ff; }
+  footer div:has(> div > [contenteditable="true"]) { box-shadow: 0 0 0 1px rgba(176, 77, 255, .35), 0 0 12px rgba(176, 77, 255, .18); border-radius: 10px; }
+}
