@@ -1,0 +1,81 @@
+/* Tema Dourado Sombrio — fantasia sombria original: dourado envelhecido sobre pedra escura.
+   Kit base para qualquer página. Coloque no <head> as fontes:
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+   Classes prontas: .grad (título dourado), .cartao (painel com cantos ornamentais),
+   .botao (placa dourada), .barra > i (progresso), .abas (barra fixa de navegação). */
+:root{
+  color-scheme:dark;
+  --bg0:#0c0a07; --bg:#14110c; --pale:#17130d; --line:#3a3022;
+  --ink:#ece3cf; --ink2:#cdbf9f; --mut:#9a8d72;
+  --au:#c9a45c;  /* ouro principal (bordas, ícones) */
+  --au2:#ecce80; /* ouro claro (números, destaques) */
+  --au3:#fff3cf; /* brilho */
+  --brasa:#e8b766; --ok:#bece80; --perigo:#c4553c;
+  --serif-titulo:Cinzel,Georgia,serif;
+  --serif-texto:"EB Garamond",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg0)}
+body{
+  margin:0;color:var(--ink);font:17.5px/1.6 var(--serif-texto);
+  /* luz dourada no alto + névoa embaixo + cantos escuros + textura de pedra */
+  background:
+    radial-gradient(ellipse 45% 38% at 50% -6%,rgba(255,214,130,.30),rgba(236,190,96,.10) 45%,transparent 72%),
+    radial-gradient(ellipse 70% 30% at 50% 108%,rgba(150,130,100,.16),transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .7 0 0 0 0 .5 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--bg0);
+  background-attachment:fixed;
+}
+::selection{background:rgba(201,164,92,.5);color:#fff}
+h1,h2,h3,h4{font-family:var(--serif-titulo);letter-spacing:.02em;line-height:1.1;color:var(--ink)}
+h1{filter:drop-shadow(0 0 18px rgba(236,190,96,.35))}
+a{color:var(--au2)} a:hover{color:var(--au3)}
+.grad{background:linear-gradient(180deg,#fff3cf,#ecce80 45%,#b8893c);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* painel de pedra com borda dourada e cantos ornamentais */
+.cartao{position:relative;background:rgba(22,18,13,.86);border:1px solid rgba(201,164,92,.45);border-radius:6px;padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 4px rgba(201,164,92,.08)}
+.cartao::before,.cartao::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--au);pointer-events:none}
+.cartao::before{top:5px;left:5px;border-right:0;border-bottom:0}
+.cartao::after{bottom:5px;right:5px;border-left:0;border-top:0}
+.cartao:hover{border-color:rgba(236,206,128,.6);box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 26px rgba(236,206,128,.22)}
+
+/* botão: placa dourada */
+.botao,button.botao{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;cursor:pointer;
+  font:600 15px var(--serif-titulo);letter-spacing:.04em;color:#1a1309;text-decoration:none;
+  background:linear-gradient(180deg,#e6c47a,#a87d36);border:1px solid #f3dc9e;border-radius:4px;box-shadow:0 0 16px rgba(236,190,96,.35)}
+.botao:hover{filter:brightness(1.08)}
+.botao.fantasma{background:rgba(201,164,92,.12);color:var(--au3);border-color:var(--au)}
+.botao:focus-visible,button:focus-visible{outline:3px solid var(--au2);outline-offset:2px}
+
+/* progresso */
+.barra{height:10px;background:#2a2318;border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,#ecce80,#fff0c4);box-shadow:0 0 10px rgba(236,206,128,.6);transition:width .3s}
+
+/* caixa de marcar em losango */
+input[type=checkbox]{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--au);border-radius:3px;display:grid;place-content:center;cursor:pointer;background:var(--bg0);transform:rotate(45deg) scale(.86)}
+input[type=checkbox]::after{content:"";width:11px;height:6px;border:solid var(--bg0);border-width:0 0 3px 3px;transform:rotate(-90deg) translate(1px,-1px);opacity:0}
+input[type=checkbox]:checked{background:radial-gradient(circle,#fff3cf,#ecce80 60%,#b8893c);border-color:var(--au2);box-shadow:0 0 10px rgba(236,206,128,.7)}
+input[type=checkbox]:checked::after{opacity:1}
+
+/* barra de navegação fixa */
+.abas{position:sticky;top:0;z-index:5;background:rgba(12,10,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,164,92,.35)}
+.abas a{color:var(--mut);text-decoration:none;font:600 15px var(--serif-titulo);letter-spacing:.06em;padding:0 16px;min-height:52px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.abas a:hover{color:var(--ink)}
+.abas a[aria-current=page]{color:var(--au2);border-bottom-color:var(--au2);text-shadow:0 0 12px rgba(236,190,96,.55)}
+
+/* faixa de vitória (tela cheia, estilo "chefe derrotado") */
+.vitoria{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:grid;place-items:center;align-content:center;gap:28px;text-align:center}
+.vitoria .faixa{width:100%;padding:28px 16px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.95) 18%,rgba(0,0,0,.95) 82%,transparent);border-block:1px solid rgba(226,191,109,.25)}
+.vitoria h2{margin:0;font:700 clamp(30px,6vw,64px)/1.05 var(--serif-titulo);color:var(--au2);text-shadow:0 0 24px rgba(226,191,109,.45);animation:surge 2.2s ease-out both}
+@keyframes surge{0%{opacity:0;transform:scale(1.12)}35%{opacity:1}100%{opacity:1;transform:scale(1)}}
+
+/* botões de som (ícone) */
+.sons{display:flex;gap:4px}
+.sons button{all:unset;box-sizing:border-box;display:grid;place-content:center;width:40px;height:40px;border-radius:6px;cursor:pointer;color:var(--mut);border:1px solid transparent}
+.sons button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sons button:hover{color:var(--ink);border-color:rgba(201,164,92,.35)}
+.sons button[aria-pressed=true]{color:var(--au);border-color:rgba(201,164,92,.45);background:rgba(201,164,92,.10)}
+
+@media(prefers-reduced-motion:reduce){.vitoria h2{animation:none}.barra i{transition:none}}
